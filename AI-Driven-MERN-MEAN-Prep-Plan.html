@@ -441,12 +441,18 @@
     /* Toggle button */
     .theme-toggle {
       position: fixed; top: 16px; right: 16px; z-index: 1000;
+      display: inline-flex; align-items: center; gap: 7px;
       font-family: 'DM Sans', sans-serif; font-size: 18px; font-weight: 500;
       color: var(--color-structural-blue-1); background: var(--color-primary-500);
       border: 1px solid var(--color-primary-300); border-radius: 24px;
       padding: 8px 18px; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     }
     .theme-toggle:hover { background: var(--color-primary-300); }
+    .theme-toggle svg, .control-icon {
+      width: 16px; height: 16px; flex: 0 0 auto;
+      fill: none; stroke: currentColor; stroke-width: 1.8;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
     html[data-theme="light"] .theme-toggle {
       color: var(--color-primary-500);
       background: var(--color-structural-blue-1);
@@ -454,6 +460,7 @@
     html[data-theme="light"] .theme-toggle:hover { background: var(--color-primary-200); }
     .back-link, .back-to-top {
       position: fixed; left: 16px; z-index: 1000;
+      display: inline-flex; align-items: center; gap: 6px;
       font-family: 'DM Sans', sans-serif; font-size: 18px; font-weight: 500;
       color: var(--color-structural-blue-1); background: var(--color-primary-500);
       border: 1px solid var(--color-primary-300); border-radius: 24px;
@@ -553,11 +560,15 @@
       var root = document.documentElement;
       var saved = null;
       try { saved = localStorage.getItem(KEY); } catch (e) {}
-      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      root.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+      root.setAttribute('data-theme', saved || 'dark');
 
       function label(btn) {
-        btn.textContent = root.getAttribute('data-theme') === 'dark' ? '\u2600\uFE0F Light' : '\uD83C\uDF19 Dark';
+        var isDark = root.getAttribute('data-theme') === 'dark';
+        var icon = isDark
+          ? '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><span>Light</span>'
+          : '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.985 12.486A9 9 0 1 1 11.514 3.015a7 7 0 0 0 9.471 9.471Z"></path></svg><span>Dark</span>';
+        btn.innerHTML = icon;
+        btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
       }
 
       document.addEventListener('DOMContentLoaded', function () {
@@ -578,8 +589,8 @@
   </script>
 </head>
 <body>
-<a class="back-link" href="index.html">← Back</a>
-<a class="back-to-top" href="#title-block-header" aria-label="Go to top">↑ Top</a>
+<a class="back-link" href="index.html"><svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7 7-7-7 7-7"></path></svg><span>Back</span></a>
+<a class="back-to-top" href="#title-block-header" aria-label="Go to top"><svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5m-7 7 7-7 7 7"></path></svg><span>Top</span></a>
 <header id="title-block-header">
 <h1 class="title">AI-Driven MERN/MEAN Prep Plan: 20-Day Plan</h1>
 </header>

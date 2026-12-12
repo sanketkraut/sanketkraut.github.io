@@ -1,14 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="description" content="Sanket Kisan Raut is a Principal Software Engineer with 8+ years of experience architecting full-stack products, cloud platforms, and applied AI systems.">
+	<meta name="description" content="Sanket Kisan Raut is a Principal Software Engineer with over 8 years of experience building full-stack products, cloud platforms, and practical AI solutions.">
 	<title>Sanket Kisan Raut | Principal Software Engineer</title>
 	<meta name="theme-color" content="#0B1220">
+	<link rel="icon" type="image/png" href="assets/favicon.png">
 	<meta property="og:type" content="website">
 	<meta property="og:title" content="Sanket Kisan Raut | Principal Software Engineer">
-	<meta property="og:description" content="Full-stack engineering, cloud platforms, and applied AI. Explore selected work, experience, and interview preparation resources.">
+	<meta property="og:description" content="Explore my work in full-stack engineering, cloud platforms, and applied AI, along with my experience and interview preparation resources.">
+	<meta property="og:url" content="https://sanketkraut.github.io/">
+	<meta property="og:image" content="https://sanketkraut.github.io/assets/portfolio-og.png">
+	<meta property="og:image:type" content="image/png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Sanket Kisan Raut, Principal Software Engineer focused on full-stack engineering, cloud platforms, and applied AI.">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://sanketkraut.github.io/assets/portfolio-og.png">
+	<meta name="twitter:image:alt" content="Sanket Kisan Raut, Principal Software Engineer focused on full-stack engineering, cloud platforms, and applied AI.">
 	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 	<style>
 		:root {
@@ -70,11 +80,18 @@
 		.site-nav a::after { position: absolute; right: 0; bottom: 2px; left: 0; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-secondary)); content: ""; transform: scaleX(0); transform-origin: left; transition: transform .18s ease; }
 		.site-nav a:hover, .site-nav a:focus-visible { color: var(--text); }
 		.site-nav a:hover::after, .site-nav a:focus-visible::after { transform: scaleX(1); }
+		.site-nav[hidden], .menu-toggle[hidden] { display: none !important; }
+		.menu-toggle { display: none; width: 42px; height: 40px; align-items: center; justify-content: center; padding: 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); cursor: pointer; }
+		.menu-toggle:hover { background: var(--surface-hover); }
+		.menu-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 		.theme-toggle {
 			position: fixed;
 			top: 16px;
 			right: max(16px, calc((100vw - 1120px) / 2));
 			z-index: 10;
+			display: inline-flex;
+			align-items: center;
+			gap: 7px;
 			padding: 7px 15px;
 			border: 1px solid var(--toggle-border);
 			border-radius: 24px;
@@ -85,12 +102,13 @@
 			cursor: pointer;
 			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 		}
+		.theme-toggle svg { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 		.theme-toggle:hover { background: var(--toggle-hover); }
 		:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 		main { flex: 1; padding-block: clamp(48px, 8vw, 88px) 80px; }
 		.hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, .75fr); align-items: center; gap: clamp(32px, 7vw, 88px); }
 		.eyebrow, .section-kicker { margin: 0 0 12px; color: var(--accent); font-size: .76rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
-		.emoji-mark { display: inline-block; margin-right: .45em; font-size: 1.05em; letter-spacing: 0; vertical-align: -.04em; }
+		.icon-mark { display: inline-block; width: 1.05em; height: 1.05em; margin-right: .45em; vertical-align: -.15em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 		h1 { max-width: 740px; margin: 0; background: linear-gradient(110deg, var(--heading) 12%, var(--accent) 70%, var(--accent-secondary)); background-clip: text; -webkit-background-clip: text; color: transparent; -webkit-text-fill-color: transparent; font-family: "Space Grotesk", "DM Sans", system-ui, sans-serif; font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 700; line-height: 1.02; letter-spacing: -.055em; }
 		.hero-title { margin: 16px 0 0; color: var(--text); font-size: clamp(1.2rem, 2.3vw, 1.65rem); font-weight: 600; line-height: 1.35; letter-spacing: -.025em; }
 		.hero-copy { max-width: 690px; margin: 18px 0 0; color: var(--muted); font-size: clamp(1rem, 1.8vw, 1.12rem); }
@@ -106,7 +124,8 @@
 		.focus-mark { display: inline-grid; width: 28px; height: 28px; flex: 0 0 28px; place-items: center; border-radius: 8px; background: var(--surface-hover); color: var(--accent); font-size: .82rem; font-weight: 700; }
 		.proof-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 48px; }
 		.proof-point { padding: 18px 20px; border-left: 2px solid var(--accent); background: var(--surface); }
-		.proof-point strong { display: block; color: var(--heading); font-size: 1.05rem; }
+		.proof-point strong { display: flex; align-items: center; gap: 9px; color: var(--heading); font-size: 1.05rem; }
+		.proof-icon { width: 18px; height: 18px; flex: 0 0 auto; color: var(--accent); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 		.proof-point span { display: block; margin-top: 3px; color: var(--muted); font-size: .86rem; }
 		.section { margin-top: clamp(64px, 9vw, 96px); scroll-margin-top: 100px; }
 		.section-header { max-width: 760px; margin-bottom: 26px; }
@@ -121,11 +140,20 @@
 		.approach-card { display: flex; flex-direction: column; justify-content: center; padding: 24px; }
 		.approach-card h3, .role-card h3, .project-card h3, .skill-group h3, .resource-card h3 { margin: 0; color: var(--heading); font-size: 1.08rem; line-height: 1.4; }
 		.approach-card p { margin: 8px 0 0; color: var(--muted); font-size: .92rem; }
-		.role-card { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 24px; padding: 26px 28px; }
+		.role-card { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; padding: 26px 28px; }
+		.role-card h3 { white-space: nowrap; }
 		.experience-list { display: grid; gap: 16px; }
 		.role-meta { color: var(--accent); font-size: .86rem; font-weight: 650; }
 		.role-card p { margin: 8px 0 0; color: var(--muted); }
 		.role-card ul { display: grid; gap: 7px; margin: 14px 0 0; padding-left: 20px; color: var(--muted); }
+		.brand-mark { display: inline-block; width: 16px; height: 16px; margin-right: 6px; vertical-align: -3px; object-fit: contain; }
+		.company-brand-mark { display: inline-block; width: 18px; height: 18px; margin-right: 6px; vertical-align: -4px; object-fit: contain; }
+		.brand-mark-wordmark { width: 38px; height: 16px; vertical-align: -1px; }
+		html[data-theme="dark"] .brand-mark-linkedin { filter: brightness(1.7); }
+		html[data-theme="dark"] .brand-mark-github { filter: brightness(0) invert(1); }
+		html[data-theme="dark"] .brand-mark-wordmark { filter: brightness(1.7); }
+		.contact-links .brand-mark { margin-right: 0; }
+		.company-location { display: block; margin-top: 4px; color: var(--muted); font-size: .78em; font-weight: 600; white-space: nowrap; }
 		.role-history { min-width: 0; }
 		.role-entry + .role-entry { margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border); }
 		.role-line { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; }
@@ -142,7 +170,8 @@
 		.project-tags span, .skill-items span { padding: 4px 9px; border-radius: 6px; background: var(--surface-hover); color: var(--text); font-size: .78rem; }
 		.skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 		.skill-group { padding: 20px; }
-		.skill-group h3 { font-size: .98rem; }
+		.skill-group h3 { display: flex; align-items: flex-start; gap: 8px; font-size: .98rem; }
+		.skill-icon { width: 17px; height: 17px; flex: 0 0 auto; margin-top: 1px; color: var(--accent); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 		.skill-items { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
 		.principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 		.principle { padding: 20px; border-top: 2px solid var(--accent); background: var(--surface); }
@@ -157,10 +186,11 @@
 		.credential-link { display: inline-flex; gap: 6px; margin-top: auto; padding-top: 14px; color: var(--accent); font-size: .88rem; font-weight: 650; text-decoration: none; }
 		.credential-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 		.education-card { display: flex; align-items: flex-start; gap: 18px; padding: 24px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
-		.education-icon { flex: 0 0 auto; font-size: 1.5rem; line-height: 1.3; }
+		.education-icon { width: 1.5rem; height: 1.5rem; flex: 0 0 auto; color: var(--accent); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 		.education-card h3 { margin: 0; color: var(--heading); font-size: 1.12rem; line-height: 1.4; }
 		.education-card p { margin: 7px 0 0; color: var(--muted); }
 		.education-year { color: var(--accent) !important; font-size: .86rem; font-weight: 650; }
+		.education-list { display: grid; gap: 14px; }
 		.role-card, .approach-card, .skill-group, .credential-card, .education-card, .principle { transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
 		.role-card:hover, .approach-card:hover, .skill-group:hover, .credential-card:hover, .education-card:hover, .principle:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 12px 30px rgba(11, 18, 32, .08); }
 		.resources { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
@@ -179,21 +209,28 @@
 		.footer-inner { display: flex; justify-content: space-between; gap: 16px; }
 		footer p { margin: 0; }
 		@media (max-width: 800px) {
-			.header-inner { gap: 20px; }
-			.site-nav { gap: 14px; }
-			.site-nav a { font-size: .82rem; }
 			.hero { grid-template-columns: minmax(0, 1.2fr) minmax(230px, .8fr); gap: 24px; }
 			.about-grid { grid-template-columns: 1fr; }
 			.credential-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 			.skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 		}
-		@media (max-width: 640px) {
-			.wrap { width: min(100% - 32px, 1120px); }
-			html { scroll-padding-top: 120px; }
+		@media (max-width: 1039px) {
 			.header-inner { min-height: 0; flex-wrap: wrap; gap: 8px; padding-block: 12px; padding-right: 0; }
 			.site-nav { justify-content: flex-start; gap: 18px; overflow-x: auto; padding: 4px 100px 4px 0; }
 			.site-nav a { font-size: .83rem; }
 			.theme-toggle { top: 10px; right: 12px; padding: 6px 11px; font-size: .82rem; }
+		}
+		@media (max-width: 800px) {
+			.header-inner { position: relative; padding-bottom: 18px; }
+			.menu-toggle:not([hidden]) { position: absolute; top: 10px; right: 80px; display: inline-flex; }
+			.site-nav:not(.is-collapsible) { flex-wrap: wrap; justify-content: flex-start; gap: 6px 12px; overflow: visible; padding: 4px 0; }
+			.site-nav.is-collapsible { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; overflow: visible; padding: 8px 0 0; }
+			.site-nav.is-collapsible a { padding: 10px 4px; border-top: 1px solid var(--border); }
+		}
+		@media (max-width: 640px) {
+			.wrap { width: min(100% - 32px, 1120px); }
+			.brand { font-size: 1rem; }
+			html { scroll-padding-top: 120px; }
 			main { padding-top: 48px; }
 			.hero { grid-template-columns: 1fr; }
 			.hero-panel { padding: 22px; }
@@ -222,28 +259,79 @@
 		(function () {
 			var KEY = 'notes-theme';
 			var root = document.documentElement;
+			var themeColor = document.querySelector('meta[name="theme-color"]');
 			var saved = null;
 			try { saved = localStorage.getItem(KEY); } catch (e) {}
-			var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-			root.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+			function applyTheme(theme) {
+				root.setAttribute('data-theme', theme);
+				if (themeColor) themeColor.setAttribute('content', theme === 'light' ? '#f6f8fc' : '#0b1220');
+			}
+			applyTheme(saved === 'light' ? 'light' : 'dark');
 
 			function label(button) {
-				button.textContent = root.getAttribute('data-theme') === 'dark' ? '\u2600\uFE0F Light' : '\uD83C\uDF19 Dark';
+				var isDark = root.getAttribute('data-theme') === 'dark';
+				var icon = isDark
+					? '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><span>Light</span>'
+					: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.985 12.486A9 9 0 1 1 11.514 3.015a7 7 0 0 0 9.471 9.471Z"></path></svg><span>Dark</span>';
+				button.innerHTML = icon;
+				button.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
 			}
 
 			document.addEventListener('DOMContentLoaded', function () {
 				var button = document.createElement('button');
 				button.type = 'button';
 				button.className = 'theme-toggle';
-				button.setAttribute('aria-label', 'Toggle dark mode');
 				label(button);
 				button.addEventListener('click', function () {
 					var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-					root.setAttribute('data-theme', next);
+					applyTheme(next);
 					try { localStorage.setItem(KEY, next); } catch (e) {}
 					label(button);
 				});
 				document.body.appendChild(button);
+
+				var nav = document.querySelector('.site-nav');
+				var menuButton = document.querySelector('.menu-toggle');
+				var compactNav = window.matchMedia('(max-width: 800px)');
+				var wasCompact = null;
+				function setMenuOpen(open) {
+					nav.hidden = !open;
+					menuButton.setAttribute('aria-expanded', String(open));
+					menuButton.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+					menuButton.innerHTML = open
+						? '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg>'
+						: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>';
+				}
+				function syncMenu() {
+					var isCompact = compactNav.matches;
+					if (isCompact === wasCompact) return;
+					wasCompact = isCompact;
+					menuButton.hidden = !isCompact;
+					if (isCompact) {
+						nav.classList.add('is-collapsible');
+						setMenuOpen(false);
+					} else {
+						nav.classList.remove('is-collapsible');
+						nav.hidden = false;
+						menuButton.setAttribute('aria-expanded', 'false');
+						menuButton.setAttribute('aria-label', 'Open navigation menu');
+					}
+				}
+				menuButton.addEventListener('click', function () {
+					setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true');
+				});
+				nav.addEventListener('click', function (event) {
+					var target = event.target;
+					if (compactNav.matches && target.closest && target.closest('a')) setMenuOpen(false);
+				});
+				document.addEventListener('keydown', function (event) {
+					if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+						setMenuOpen(false);
+						menuButton.focus();
+					}
+				});
+				window.addEventListener('resize', syncMenu);
+				syncMenu();
 			});
 		})();
 	</script>
@@ -252,7 +340,10 @@
 	<header>
 		<div class="wrap header-inner">
 			<a class="brand" href="#top" target="_self" aria-label="Sanket Kisan Raut, home">Sanket Kisan Raut</a>
-			<nav class="site-nav" aria-label="Main navigation">
+			<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation menu" hidden>
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+			</button>
+			<nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
 				<a href="#about" target="_self">About</a>
 				<a href="#experience" target="_self">Experience</a>
 				<a href="#education" target="_self">Education</a>
@@ -268,138 +359,97 @@
 	<main class="wrap">
 		<section class="hero" id="top" aria-labelledby="page-title">
 			<div>
-				<p class="eyebrow"><span class="emoji-mark" aria-hidden="true">👋</span>Principal Software Engineer · Full-stack · Cloud · Applied AI</p>
+				<p class="eyebrow"><svg class="icon-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 13.9 8.8 20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"></path><path d="M19 14v4m-2-2h4M5 3v4M3 5h4"></path></svg>Principal Software Engineer · Full-stack · Cloud · Applied AI</p>
 				<h1 id="page-title">Sanket Kisan Raut</h1>
-				<p class="hero-title">I turn complex challenges into scalable products—with full-stack craft, cloud expertise, and practical AI.</p>
-				<p class="hero-copy">I’m a software engineer with 8+ years of experience shaping products from architecture through delivery. My work spans full-stack applications, distributed cloud platforms, and practical GenAI features—bringing technical depth and product thinking together to ship useful, maintainable systems.</p>
+				<p class="hero-title">I build scalable products by bringing together full-stack engineering, cloud expertise, and practical AI.</p>
+				<p class="hero-copy">I have over 8 years of experience taking products from architecture to production. My work spans full-stack applications, distributed cloud platforms, and practical GenAI features. I bring engineering depth and product thinking together to build useful, maintainable systems.</p>
 				<div class="hero-actions">
 					<a class="button" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
-					<a class="button button-secondary" href="assets/Sanket-Kisan-Raut-Resume.pdf" download="Sanket-Kisan-Raut-Resume.pdf"><span class="emoji-mark" aria-hidden="true">📄</span>Download Resume (PDF) <span aria-hidden="true">↓</span></a>
+					<a class="button button-secondary" href="assets/Sanket-Kisan-Raut-Resume.pdf" download="Sanket-Kisan-Raut-Resume.pdf"><svg class="icon-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path><path d="M14 2v6h6M8 13h8M8 17h8"></path></svg>Download Resume (PDF) <span aria-hidden="true">↓</span></a>
 				</div>
 			</div>
 			<aside class="hero-panel" aria-label="Professional focus">
 				<p class="panel-label">What I bring</p>
 				<ul class="focus-list">
-					<li><span class="focus-mark" aria-hidden="true">01</span><span>Architecture that balances long-term quality with delivery needs</span></li>
-					<li><span class="focus-mark" aria-hidden="true">02</span><span>End-to-end product engineering across frontend, services, and cloud</span></li>
-					<li><span class="focus-mark" aria-hidden="true">03</span><span>Applied AI experiences designed around real user workflows</span></li>
-					<li><span class="focus-mark" aria-hidden="true">04</span><span>Technical leadership, collaboration, and mentoring</span></li>
+					<li><span class="focus-mark" aria-hidden="true">01</span><span>Designing scalable systems that balance quality, reliability, and delivery</span></li>
+					<li><span class="focus-mark" aria-hidden="true">02</span><span>Building products end to end, from user interfaces and APIs to cloud platforms</span></li>
+					<li><span class="focus-mark" aria-hidden="true">03</span><span>Applying AI to real-world workflows to create useful, reliable product experiences</span></li>
+					<li><span class="focus-mark" aria-hidden="true">04</span><span>Setting technical direction, mentoring engineers, and working closely with teams</span></li>
 				</ul>
 			</aside>
 		</section>
 
 		<div class="proof-points" aria-label="Career highlights">
-			<div class="proof-point"><strong>8+ years</strong><span>Building software products</span></div>
-			<div class="proof-point"><strong>Full lifecycle</strong><span>Architecture to production</span></div>
-			<div class="proof-point"><strong>Cross-domain</strong><span>Enterprise, fintech, cloud &amp; AI</span></div>
+			<div class="proof-point"><strong><svg class="proof-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 1.5M9 2h6m-3 0v3"></path></svg>8+ years</strong><span>Building software products</span></div>
+			<div class="proof-point"><strong><svg class="proof-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11a8 8 0 0 0-14.9-4M4 5v4h4M4 13a8 8 0 0 0 14.9 4M20 19v-4h-4"></path></svg>Full lifecycle</strong><span>Architecture to production</span></div>
+			<div class="proof-point"><strong><svg class="proof-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"></path></svg>Cross-domain</strong><span>Enterprise, fintech, cloud &amp; AI</span></div>
 		</div>
 
 		<section class="section" id="about" aria-labelledby="about-title">
 			<div class="section-header">
-				<p class="section-kicker">A little about me</p>
+				<p class="section-kicker"><svg class="icon-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>A little about me</p>
 				<h2 class="section-heading" id="about-title">Engineering with context, ownership, and care.</h2>
 			</div>
 			<div class="about-grid">
 				<div class="about-copy">
-					<p>I’m a <strong>Principal Software Engineer at Zemoso Technologies</strong>, working across software architecture, full-stack development, and cloud-native systems. I enjoy taking ambiguous product challenges, making the trade-offs clear, and helping teams turn a sound technical direction into a product that works well in practice.</p>
-					<p>In recent work, I’ve also explored how retrieval-augmented generation, LLM integrations, and agentic workflows can improve real product experiences. I approach AI as part of the system—not a feature in isolation—with attention to usefulness, reliability, and the experience around it.</p>
+					<p>I’m a <strong>Principal Software Engineer at ZeMoSo Technologies</strong>. I work across software architecture, full-stack development, and cloud-native systems. I enjoy taking on complex product challenges, clarifying the trade-offs, and helping teams turn sound technical decisions into solutions that work well in practice.</p>
+					<p>In my recent work, I’ve explored how retrieval-augmented generation, LLM integrations, and agentic workflows can improve product experiences. I treat AI as part of the wider system, with a focus on usefulness, reliability, and the overall user experience.</p>
 				</div>
 				<aside class="approach-card">
 					<h3>My engineering lens</h3>
-					<p>Build for the user and the operator. Make systems observable, interfaces understandable, and technical decisions explainable. Prefer pragmatic architectures that can evolve with the product.</p>
+					<p>I focus on both users and operators. I aim to make systems observable, interfaces easy to understand, and technical decisions clear. I prefer practical architectures that can evolve with the product.</p>
 				</aside>
 			</div>
 		</section>
 
 		<section class="section" id="experience" aria-labelledby="experience-title">
 			<div class="section-header">
-				<p class="section-kicker">Experience</p>
-				<h2 class="section-heading" id="experience-title">Growing from hands-on engineering to technical leadership.</h2>
-				<p class="section-lead">A path through project engineering, consulting, software engineering, and architecture ownership.</p>
+				<p class="section-kicker"><svg class="icon-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M3 12h18M10 12v2h4v-2"></path></svg>Experience</p>
+				<h2 class="section-heading" id="experience-title">Experience across products and platforms.</h2>
+				<p class="section-lead">Selected work across enterprise AI, loyalty platforms, and cloud management.</p>
 			</div>
 			<div class="experience-list">
 				<article class="role-card">
 					<div>
-						<p class="role-meta">Current · Full-time</p>
-						<h3>Zemoso Technologies</h3>
-						<p class="role-meta">Pune City, Maharashtra · Remote</p>
+						<h3><img class="company-brand-mark" src="assets/logos/zemoso.svg" alt="" aria-hidden="true">ZeMoSo Technologies <span class="company-location">Remote</span></h3>
 					</div>
 					<div class="role-history">
 						<div class="role-entry">
 							<div class="role-line">
-								<h4>Principal Software Engineer</h4>
-								<span class="role-date"><time datetime="2026-04">Apr 2026</time> – Present</span>
+								<h4>Principal Software Engineer - I</h4>
+								<span class="role-date"><time datetime="2026-04">April 2026</time> – Present</span>
 							</div>
-							<p class="role-summary">Contribute across the product lifecycle, from technical direction and system design to implementation and production readiness. Partner with teams to make complex systems easier to build, operate, and extend.</p>
-							<ul>
-								<li>Shape architecture for full-stack and distributed applications.</li>
-								<li>Build backend services and user-facing experiences across JavaScript and TypeScript ecosystems.</li>
-								<li>Guide engineering practices through design collaboration, code quality, and mentoring.</li>
-								<li>Evaluate and integrate cloud and AI capabilities where they create practical product value.</li>
-							</ul>
+							<p class="role-summary">I’m re-architecting search for RAGFlow, an enterprise knowledge-retrieval platform, into a scalable service for real-time AI responses with source citations, while improving API performance through caching, connection pooling, and payload compression.</p>
 						</div>
 					</div>
 				</article>
 
 				<article class="role-card">
 					<div>
-						<p class="role-meta">Full-time · 4 yrs 6 mos</p>
-						<h3>Virtusa</h3>
-						<p class="role-meta">Pune/Pimpri-Chinchwad Area</p>
+						<h3><img class="company-brand-mark" src="assets/logos/virtusa.png" alt="" aria-hidden="true">Virtusa <span class="company-location">Pune</span></h3>
 					</div>
 					<div class="role-history">
 						<div class="role-entry">
 							<div class="role-line">
-								<h4>Software Engineer</h4>
-								<span class="role-date"><time datetime="2023-11">Nov 2023</time> – <time datetime="2026-04">Apr 2026</time></span>
+								<h4>Software Engineer - Technology</h4>
+								<span class="role-date"><time datetime="2021-11">November 2021</time> – <time datetime="2026-04">April 2026</time></span>
 							</div>
-							<p class="role-meta">On-site · AWS · React.js</p>
-						</div>
-						<div class="role-entry">
-							<div class="role-line">
-								<h4>Associate Consultant</h4>
-								<span class="role-date"><time datetime="2021-11">Nov 2021</time> – <time datetime="2023-11">Nov 2023</time></span>
-							</div>
-							<p class="role-meta">Hybrid</p>
+							<p class="role-summary">Built features for a premium loyalty platform, turning client requirements into solutions for rewards programmes and loyalty cards. Contributed to design, development, code reviews, testing, deployments, and monitoring.</p>
 						</div>
 					</div>
 				</article>
 
 				<article class="role-card">
 					<div>
-						<p class="role-meta">Full-time · 3 yrs 4 mos</p>
-						<h3>Persistent Systems</h3>
-						<p class="role-meta">Pune/Pimpri-Chinchwad Area</p>
+						<h3><img class="company-brand-mark" src="assets/logos/persistent.svg" alt="" aria-hidden="true">Persistent Systems <span class="company-location">Pune</span></h3>
 					</div>
 					<div class="role-history">
 						<div class="role-entry">
 							<div class="role-line">
-								<h4>Senior Software Engineer</h4>
-								<span class="role-date"><time datetime="2020-08">Aug 2020</time> – <time datetime="2021-11">Nov 2021</time></span>
+								<h4>Senior Software Developer</h4>
+								<span class="role-date"><time datetime="2018-08">August 2018</time> – <time datetime="2021-11">November 2021</time></span>
 							</div>
-							<p class="role-meta">Hybrid</p>
-						</div>
-						<div class="role-entry">
-							<div class="role-line">
-								<h4>Software Engineer</h4>
-								<span class="role-date"><time datetime="2019-01">Jan 2019</time> – <time datetime="2020-08">Aug 2020</time></span>
-							</div>
-							<p class="role-meta">On-site</p>
-						</div>
-						<div class="role-entry">
-							<div class="role-line">
-								<h4>Project Engineer</h4>
-								<span class="role-date"><time datetime="2018-08">Aug 2018</time> – <time datetime="2019-01">Jan 2019</time></span>
-							</div>
-							<p class="role-meta">On-site</p>
-						</div>
-						<div class="role-entry">
-							<div class="role-line">
-								<h4>Summer Trainee</h4>
-								<span class="role-date"><time datetime="2017-05">May 2017</time> – <time datetime="2017-06">Jun 2017</time></span>
-							</div>
-							<p class="role-meta">Internship · Pune, Maharashtra</p>
-							<p class="role-summary">Mathematics for modern computing.</p>
+							<p class="role-summary">Built cloud management and automation tools, including a self-service catalogue and a template-driven action engine for provisioning and modifying cloud services.</p>
 						</div>
 					</div>
 				</article>
@@ -408,132 +458,160 @@
 
 		<section class="section" id="education" aria-labelledby="education-title">
 			<div class="section-header">
-				<p class="section-kicker"><span class="emoji-mark" aria-hidden="true">🎓</span>Education</p>
+				<p class="section-kicker"><svg class="icon-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m22 10-10 5-10-5 10-5 10 5Z"></path><path d="M6 12v5c3.5 2 8.5 2 12 0v-5M22 10v6"></path></svg>Education</p>
 				<h2 class="section-heading" id="education-title">Academic foundation.</h2>
 			</div>
-			<article class="education-card">
-				<span class="education-icon" aria-hidden="true">🎓</span>
-				<div>
-					<p class="education-year"><time datetime="2018">2018</time></p>
-					<h3>Bachelor of Engineering in Computer Science</h3>
-					<p>STES’ S.K.N. College of Engineering · Savitribai Phule Pune University</p>
-				</div>
-			</article>
+			<div class="education-list">
+				<article class="education-card">
+					<svg class="education-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m22 10-10 5-10-5 10-5 10 5Z"></path><path d="M6 12v5c3.5 2 8.5 2 12 0v-5M22 10v6"></path></svg>
+					<div>
+						<p class="education-year"><time datetime="2018">2018</time></p>
+						<h3>Bachelor of Engineering in Computer Science</h3>
+						<p>STES’ S.K.N. College of Engineering · Savitribai Phule Pune University</p>
+					</div>
+				</article>
+				<article class="education-card">
+					<svg class="education-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m22 10-10 5-10-5 10-5 10 5Z"></path><path d="M6 12v5c3.5 2 8.5 2 12 0v-5M22 10v6"></path></svg>
+					<div>
+						<p class="education-year"><time datetime="2014">2014</time></p>
+						<h3>Junior College</h3>
+						<p>Fergusson College · Pune</p>
+					</div>
+				</article>
+			</div>
 		</section>
 
 		<section class="section" id="credentials" aria-labelledby="credentials-title">
 			<div class="section-header">
-				<p class="section-kicker"><span class="emoji-mark" aria-hidden="true">🏅</span>Credentials</p>
+				<p class="section-kicker"><svg class="icon-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="6"></circle><path d="m8.2 13.4-1.2 8.1 5-3 5 3-1.2-8.1"></path></svg>Credentials</p>
 				<h2 class="section-heading" id="credentials-title">Certifications &amp; recognition.</h2>
-				<p class="section-lead">A reflection of continued learning and collaborative architecture practice.</p>
+				<p class="section-lead">Professional certifications, team recognition, and academic achievement.</p>
 			</div>
 			<div class="credential-grid">
 				<article class="credential-card">
-					<p class="credential-type">Certification · Claude</p>
+					<p class="credential-type"><img class="brand-mark" src="assets/logos/anthropic.svg" alt="" aria-hidden="true">Certification · Anthropic</p>
 					<h3>Claude Certified Architect — Foundations</h3>
-					<p>Architecture-focused certification in building with Claude.</p>
+					<p>Foundations-level certification in designing with Claude.</p>
 					<a class="credential-link" href="https://www.credly.com/badges/b9cd4fb7-248e-4c74-9731-5fba53f8ebb1" target="_blank" rel="noopener noreferrer">Verify credential <span aria-hidden="true">↗</span></a>
 				</article>
 				<article class="credential-card">
-					<p class="credential-type">Certification · GitHub</p>
+					<p class="credential-type"><img class="brand-mark" src="assets/logos/microsoft.svg" alt="" aria-hidden="true">Certification · Microsoft</p>
 					<h3>GitHub Copilot Certification</h3>
 					<p>Certified in using GitHub Copilot to support software development workflows.</p>
 					<a class="credential-link" href="https://learn.microsoft.com/en-us/users/sanketkraut/credentials/f93f0130f71dd129" target="_blank" rel="noopener noreferrer">View credential <span aria-hidden="true">↗</span></a>
 				</article>
 				<article class="credential-card credential-card-award">
-					<p class="credential-type">Award · First place · 2026</p>
+					<p class="credential-type"><img class="brand-mark brand-mark-wordmark" src="assets/logos/oreilly.svg" alt="" aria-hidden="true">Award · First place · 2026</p>
 					<h3>O’Reilly Architectural Katas</h3>
-					<p>Won with Team Ground Truth, recognized for collaborative architecture and system-design work.</p>
+					<p>Won first place with Team Ground Truth for our work on collaborative architecture and system design.</p>
 					<a class="credential-link" href="https://github.com/z-katas/ground-truth" target="_blank" rel="noopener noreferrer">View winning submission <span aria-hidden="true">↗</span></a>
+				</article>
+				<article class="credential-card credential-card-award">
+					<p class="credential-type">Award · Team recognition</p>
+					<h3>Star Team Award</h3>
+					<p>Recognised as part of the Premium Loyalty Platform team for delivering quality work on time.</p>
+				</article>
+				<article class="credential-card credential-card-award">
+					<p class="credential-type">Award · Customer appreciation</p>
+					<h3>Bravo Award</h3>
+					<p>Recognised for excellent work on the Multi-Cloud Management Platform and for earning customer appreciation.</p>
+				</article>
+				<article class="credential-card credential-card-award">
+					<p class="credential-type">Award · Academic</p>
+					<h3>Best Student Award</h3>
+					<p>Awarded by the Computer Science Department at S.K.N. College of Engineering, Pune.</p>
 				</article>
 			</div>
 		</section>
 
 		<section class="section" id="work" aria-labelledby="work-title">
 			<div class="section-header">
-				<p class="section-kicker"><span class="emoji-mark" aria-hidden="true">🧩</span>Selected work</p>
+				<p class="section-kicker"><svg class="icon-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="14" rx="2"></rect><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M3 12h18M10 12v2h4v-2"></path></svg>Selected work</p>
 				<h2 class="section-heading" id="work-title">Products and platforms I’ve helped shape.</h2>
-				<p class="section-lead">A selection of enterprise, fintech, and AI work. Project descriptions focus on the engineering problem and contribution; client-sensitive details are intentionally left out.</p>
+				<p class="section-lead">A selection of my work across enterprise, fintech, and AI. These descriptions focus on the engineering challenges and my contributions; client-sensitive details have been left out.</p>
 			</div>
 			<div class="projects">
 				<article class="card project-card">
 					<p class="project-type">Applied AI · Search</p>
 					<h3>RAGFlow re-architecture</h3>
-					<p>Re-architected an enterprise retrieval and document orchestration experience. The work included a Node.js search microservice and a React interface for streamed responses with source citations.</p>
+					<p>I’m re-architecting search and document orchestration for an enterprise knowledge-retrieval platform. The work includes a Node.js search microservice and a React interface that streams responses with source citations.</p>
 					<div class="project-tags" aria-label="Technologies"><span>Node.js</span><span>React</span><span>RAG</span><span>Streaming UX</span></div>
 				</article>
 				<article class="card project-card">
 					<p class="project-type">Fintech · High-volume systems</p>
 					<h3>Premium loyalty platform</h3>
-					<p>Contributed to a core fintech loyalty platform supporting high-volume transaction processing. The work centered on dependable transaction flows and a platform capable of serving customer rewards experiences at scale.</p>
+					<p>Contributed to a fintech loyalty platform that handles high transaction volumes. Focused on reliable transaction flows and supporting customer rewards at scale.</p>
 					<div class="project-tags" aria-label="Areas"><span>Fintech</span><span>Transactions</span><span>Platform engineering</span></div>
 				</article>
 				<article class="card project-card">
 					<p class="project-type">Enterprise · Workflow</p>
 					<h3>Action engine</h3>
-					<p>Worked on a reusable action and template engine that helps turn repeatable business workflows into configurable, maintainable capabilities.</p>
+					<p>Worked on a reusable action and template engine that makes common business workflows configurable and easier to maintain.</p>
 					<div class="project-tags" aria-label="Areas"><span>Workflow design</span><span>Reusable templates</span><span>Enterprise software</span></div>
 				</article>
 				<article class="card project-card">
 					<p class="project-type">Cloud · Platform</p>
 					<h3>Multi-cloud management platform</h3>
-					<p>Contributed to a multi-cloud brokerage and management platform, helping bring cloud services and operational workflows together in one product.</p>
+					<p>Contributed to a multi-cloud brokerage and management platform that brought cloud services and operational workflows together in one place.</p>
 					<div class="project-tags" aria-label="Areas"><span>Multi-cloud</span><span>Cloud management</span><span>Platform engineering</span></div>
 				</article>
 				<article class="card project-card">
-					<p class="project-type">Enterprise · Modernization</p>
+					<p class="project-type">Enterprise · Modernisation</p>
 					<h3>SAS UI migration</h3>
-					<p>Helped modernize a legacy enterprise interface, moving established workflows toward a more maintainable web application experience.</p>
-					<div class="project-tags" aria-label="Areas"><span>UI modernization</span><span>Enterprise workflows</span><span>Frontend</span></div>
+					<p>Helped modernise a legacy enterprise interface and move established workflows to a more maintainable web application.</p>
+					<div class="project-tags" aria-label="Areas"><span>UI modernisation</span><span>Enterprise workflows</span><span>Frontend</span></div>
 				</article>
 			</div>
 		</section>
 
 		<section class="section" id="toolkit" aria-labelledby="toolkit-title">
 			<div class="section-header">
-				<p class="section-kicker"><span class="emoji-mark" aria-hidden="true">⚙️</span>Toolkit</p>
-				<h2 class="section-heading" id="toolkit-title">Technologies I work with.</h2>
-				<p class="section-lead">A practical toolkit across the application stack, infrastructure, and emerging AI capabilities.</p>
+				<p class="section-kicker"><svg class="icon-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M2 14h4m4-6h4m4 8h4"></path></svg>Toolkit</p>
+				<h2 class="section-heading" id="toolkit-title">Skills, tools &amp; languages.</h2>
+				<p class="section-lead">My toolkit covers application development, infrastructure, and applied AI. I also speak English, Hindi, and Marathi.</p>
 			</div>
 			<div class="skills-grid">
-				<div class="skill-group"><h3>Languages</h3><div class="skill-items"><span>JavaScript</span><span>TypeScript</span><span>Python</span></div></div>
-				<div class="skill-group"><h3>Frontend</h3><div class="skill-items"><span>React</span><span>Angular</span></div></div>
-				<div class="skill-group"><h3>Backend &amp; APIs</h3><div class="skill-items"><span>Node.js</span><span>REST</span><span>GraphQL</span></div></div>
-				<div class="skill-group"><h3>Data</h3><div class="skill-items"><span>MongoDB</span><span>Relational databases</span></div></div>
-				<div class="skill-group"><h3>Cloud &amp; delivery</h3><div class="skill-items"><span>Docker</span><span>Kubernetes</span><span>CI/CD</span><span>Cloud administration</span></div></div>
-				<div class="skill-group"><h3>Applied AI</h3><div class="skill-items"><span>LLM integration</span><span>RAG</span><span>Agentic workflows</span></div></div>
+				<div class="skill-group"><h3><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 17-5-5 5-5M16 7l5 5-5 5M14 4l-4 16"></path></svg><span>Programming languages</span></h3><div class="skill-items"><span>JavaScript</span><span>TypeScript</span><span>Python</span></div></div>
+				<div class="skill-group"><h3><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18M9 21V9"></path></svg><span>Frontend</span></h3><div class="skill-items"><span>HTML</span><span>CSS</span><span>React</span><span>Angular</span></div></div>
+				<div class="skill-group"><h3><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="7" rx="2"></rect><rect x="3" y="13" width="18" height="7" rx="2"></rect><path d="M7 8h.01M11 8h6M7 17h.01M11 17h6"></path></svg><span>Backend, APIs &amp; messaging</span></h3><div class="skill-items"><span>Node.js</span><span>REST APIs</span><span>GraphQL</span><span>RabbitMQ</span><span>Kafka</span></div></div>
+				<div class="skill-group"><h3><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"></path></svg><span>Data</span></h3><div class="skill-items"><span>MongoDB</span><span>MySQL</span><span>PostgreSQL</span></div></div>
+				<div class="skill-group"><h3><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.5 19H9a7 7 0 1 1 6.7-9H17a5 5 0 0 1 .5 9Z"></path></svg><span>Cloud &amp; delivery</span></h3><div class="skill-items"><span>Docker</span><span>Kubernetes</span><span>CI/CD</span><span>Cloud administration</span><span>Linux</span><span>Windows</span></div></div>
+				<div class="skill-group"><h3><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"></path><path d="m9 12 2 2 4-4"></path></svg><span>APIs, authentication &amp; testing</span></h3><div class="skill-items"><span>Postman</span><span>Swagger</span><span>OAuth 2.0</span></div></div>
+				<div class="skill-group"><h3><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="3" r="2"></circle><path d="M6 5v14"></path><circle cx="18" cy="18" r="2"></circle><path d="M18 16v-3a4 4 0 0 0-4-4H6"></path></svg><span>Developer tools &amp; practices</span></h3><div class="skill-items"><span>GitHub</span><span>Bitbucket</span><span>Jira</span><span>Confluence</span><span>Agile methodologies</span></div></div>
+				<div class="skill-group"><h3><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="2" width="6" height="6" rx="2"></rect><rect x="2" y="16" width="6" height="6" rx="2"></rect><rect x="16" y="16" width="6" height="6" rx="2"></rect><path d="M5 16v-2a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v2"></path></svg><span>Applied AI</span></h3><div class="skill-items"><span>GitHub Copilot</span><span>Claude</span><span>GenAI</span><span>Prompt engineering</span><span>LLM integration</span><span>RAG</span><span>Agentic workflows</span></div></div>
+				<div class="skill-group"><h3><svg class="skill-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2v3M22 22l-5-10-5 10M14 18h6"></path></svg><span>Spoken languages</span></h3><div class="skill-items"><span>English</span><span>Hindi</span><span>Marathi</span></div></div>
 			</div>
 		</section>
 
 		<section class="section" aria-labelledby="approach-title">
 			<div class="section-header">
-				<p class="section-kicker">How I work</p>
+				<p class="section-kicker"><svg class="icon-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>How I work</p>
 				<h2 class="section-heading" id="approach-title">Good engineering is a team sport.</h2>
 			</div>
 			<div class="principles">
-				<article class="principle"><h3>Start with the problem</h3><p>Understand users, constraints, and operating realities before choosing the architecture or technology.</p></article>
-				<article class="principle"><h3>Make trade-offs explicit</h3><p>Choose solutions that fit the product’s needs today while leaving room for responsible evolution.</p></article>
-				<article class="principle"><h3>Help teams grow</h3><p>Share context, mentor engineers, and create clear technical direction that teams can own together.</p></article>
+				<article class="principle"><h3>Start with the problem</h3><p>Understand users, constraints, and day-to-day operating needs before choosing an architecture or technology.</p></article>
+				<article class="principle"><h3>Make trade-offs explicit</h3><p>Choose solutions that meet today’s product needs and can evolve responsibly.</p></article>
+				<article class="principle"><h3>Help teams grow</h3><p>Share context, mentor engineers, and provide clear technical direction that teams can own.</p></article>
 			</div>
 		</section>
 
 		<section class="section" id="resources" aria-labelledby="resources-title">
 			<div class="section-header">
-				<p class="section-kicker"><span class="emoji-mark" aria-hidden="true">📚</span>Learning resources</p>
+				<p class="section-kicker"><svg class="icon-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7v14"></path><path d="M3 18V5a2 2 0 0 1 2-2h3a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H5a2 2 0 0 1-2-2ZM21 18V5a2 2 0 0 0-2-2h-3a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h4a2 2 0 0 0 2-2Z"></path></svg>Learning resources</p>
 				<h2 class="section-heading" id="resources-title">Interview preparation plans.</h2>
-				<p class="section-lead">Structured learning paths for engineers building depth across full-stack development and technical leadership.</p>
+				<p class="section-lead">Structured learning paths for engineers who want to deepen their skills in full-stack development and technical leadership.</p>
 			</div>
 			<div class="resources">
 				<a class="resource-card" href="AI-Driven-MERN-MEAN-Prep-Plan.html">
 					<p class="project-type">20 study days · 80 hours</p>
 					<h3>AI-Driven MERN/MEAN Preparation Plan</h3>
-					<p>A four-week path through Node.js, React and Angular, data and system design, and practical GenAI exercises.</p>
+					<p>A four-week plan covering Node.js, React and Angular, data, system design, and practical GenAI exercises.</p>
 					<span class="resource-action">Explore the plan <span aria-hidden="true">→</span></span>
 				</a>
 				<a class="resource-card" href="Lead-Principal-Full-Stack-Interview-Prep-65-Day-Plan.html">
 					<p class="project-type">65 weekday sessions · 130 hours</p>
 					<h3>Lead/Principal Full-Stack Interview Preparation</h3>
-					<p>A 13-week program covering technical depth, system design, hands-on builds, review, and mock interviews.</p>
+					<p>A 13-week programme covering technical depth, system design, hands-on projects, review, and mock interviews.</p>
 					<span class="resource-action">Explore the plan <span aria-hidden="true">→</span></span>
 				</a>
 			</div>
@@ -542,14 +620,14 @@
 		<section class="section" id="contact" aria-labelledby="contact-title">
 			<div class="contact-panel">
 				<div>
-					<p class="section-kicker"><span class="emoji-mark" aria-hidden="true">✉️</span>Contact</p>
+					<p class="section-kicker"><svg class="icon-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>Contact</p>
 					<h2 id="contact-title">Let’s connect.</h2>
-					<p>For conversations about full-stack engineering, cloud platforms, applied AI, or potential collaboration, reach out or find me online.</p>
+					<p>If you’d like to discuss full-stack engineering, cloud platforms, applied AI, or a potential collaboration, please get in touch or connect with me online.</p>
 				</div>
 				<div class="contact-links" aria-label="Contact and profile links">
 					<a class="button" href="mailto:rautsk22@gmail.com">Email me</a>
-					<a class="button button-secondary" href="https://www.linkedin.com/in/sanketkraut/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-					<a class="button button-secondary" href="https://github.com/sanketkraut" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+					<a class="button button-secondary" href="https://www.linkedin.com/in/sanketkraut/" target="_blank" rel="noopener noreferrer"><img class="brand-mark brand-mark-linkedin" src="assets/logos/linkedin.svg" alt="" aria-hidden="true">LinkedIn <span aria-hidden="true">↗</span></a>
+					<a class="button button-secondary" href="https://github.com/sanketkraut" target="_blank" rel="noopener noreferrer"><img class="brand-mark brand-mark-github" src="assets/logos/github.svg" alt="" aria-hidden="true">GitHub <span aria-hidden="true">↗</span></a>
 				</div>
 			</div>
 		</section>
