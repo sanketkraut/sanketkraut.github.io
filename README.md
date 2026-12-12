@@ -1,10 +1,26 @@
- # Full-Stack Interview Preparation
+# Sanket Kisan Raut | Portfolio
 
-Structured learning resources to strengthen your engineering skills and prepare with confidence for your next opportunity.
+A personal portfolio highlighting my work in full-stack engineering, cloud platforms, and applied AI.
 
-## Preparation plans
+## Explore
 
-- [20-Day AI-Driven MERN/MEAN Prep Plan](AI-Driven-MERN-MEAN-Prep-Plan.html) — A focused roadmap for interview preparation across the MERN and MEAN stacks.
-- [65-Day Full Stack Interview Prep Plan](Lead-Principal-Full-Stack-Interview-Prep-65-Day-Plan.html) — A structured preparation path for lead and principal full-stack engineering interviews.
+- [Portfolio homepage](index.html) — About, experience, selected work, engineering toolkit, education, credentials, and contact details.
+- [Download Resume (PDF)](assets/Sanket-Kisan-Raut-Resume.pdf)
 
-© 2026 sanket.kraut. All rights reserved.
+## Interview preparation
+
+- [20-Day AI-Driven MERN/MEAN Preparation Plan](AI-Driven-MERN-MEAN-Prep-Plan.html) — A focused roadmap for preparation across the MERN and MEAN stacks.
+- [65-Day Lead/Principal Full-Stack Interview Preparation Plan](Lead-Principal-Full-Stack-Interview-Prep-65-Day-Plan.html) — A structured preparation path for senior and technical leadership interviews.
+
+## Project structure
+
+```text
+.
+├── index.html
+├── AI-Driven-MERN-MEAN-Prep-Plan.html
+├── Lead-Principal-Full-Stack-Interview-Prep-65-Day-Plan.html
+└── assets/
+    └── Sanket-Kisan-Raut-Resume.pdf
+```
+
+© 2026 Sanket Kisan Raut. All rights reserved.

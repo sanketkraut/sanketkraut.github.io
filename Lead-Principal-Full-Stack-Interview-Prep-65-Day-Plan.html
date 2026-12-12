@@ -236,18 +236,18 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
   <style>
     :root {
-      --color-primary-500: #2B3D72;
-      --color-primary-400: #3E57A3;
-      --color-primary-300: #7A8FCD;
-      --color-primary-200: #B5C1E3;
-      --color-primary-100: #F0F3F9;
-      --color-secondary-500: #F46E57;
-      --color-structural-blue-1: #F5F7FF;
-      --color-grey-500: #292625;
-      --color-grey-400: #56504E;
-      --color-grey-300: #817774;
-      --color-grey-200: #A8A19F;
-      --color-grey-100: #F5F5F4;
+      --color-primary-500: #4257C5;
+      --color-primary-400: #354775;
+      --color-primary-300: #7D91EE;
+      --color-primary-200: #C0CAFF;
+      --color-primary-100: #EFF3FF;
+      --color-secondary-500: #14B8A6;
+      --color-structural-blue-1: #EFF3FF;
+      --color-grey-500: #0B1220;
+      --color-grey-400: #29364B;
+      --color-grey-300: #56647A;
+      --color-grey-200: #A6B2C7;
+      --color-grey-100: #E7EDF6;
       --color-white: #FFFFFF;
       --font-family: 'DM Sans', sans-serif;
       --font-mono: 'DejaVu Sans Mono', 'Ubuntu Mono', monospace;
@@ -257,7 +257,7 @@
     }
 
     /* ---------- Full desktop width (overrides pandoc's narrow default) ---------- */
-    html { font-size: 24px; }
+    html { font-size: 20px; scroll-behavior: smooth; }
     body {
       max-width: none;
       margin: 0;
@@ -272,14 +272,14 @@
 
     /* ---------- Title block as a hero banner ---------- */
     #title-block-header {
-      background: var(--color-primary-500);
+      background: linear-gradient(135deg, var(--color-primary-500), var(--color-primary-400));
       color: var(--color-white);
       margin: calc(-1 * var(--space-xl)) calc(-1 * var(--space-3xl)) var(--space-xl);
-      padding: var(--space-2xl) var(--space-3xl);
+      padding: 80px var(--space-3xl) var(--space-2xl);
     }
     #title-block-header .title {
       color: var(--color-white);
-      font-size: 60px; font-weight: 400; line-height: 1.3; margin: 0;
+      font-size: clamp(2.25rem, 5vw, 3rem); font-weight: 600; line-height: 1.2; margin: 0;
     }
 
     /* ---------- Table of contents ---------- */
@@ -289,6 +289,8 @@
       padding: var(--space-lg) var(--space-xl);
       margin-bottom: var(--space-3xl);
       columns: 2; column-gap: var(--space-3xl);
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(43, 61, 114, 0.08);
     }
     nav#TOC > ul { margin: 0; padding-left: 0; }
     nav#TOC ul { list-style: none; padding-left: var(--space-md); }
@@ -298,19 +300,20 @@
     nav#TOC a:hover { text-decoration: underline; }
 
     /* ---------- Headings ---------- */
-    h1, h2, h3, h4 { color: var(--color-primary-500); line-height: 1.3; }
+    h1, h2, h3, h4 { color: var(--color-primary-500); line-height: 1.3; scroll-margin-top: 24px; }
     h1 {
-      font-size: 48px; font-weight: 500;
+      font-size: 40px; font-weight: 600;
       margin: var(--space-4xl) 0 var(--space-md);
       padding-bottom: var(--space-sm);
       border-bottom: 2px solid var(--color-primary-200);
     }
-    h2 { font-size: 36px; font-weight: 600; margin: var(--space-2xl) 0 var(--space-sm-plus); }
-    h3 { font-size: 30px; font-weight: 600; margin: var(--space-xl) 0 var(--space-sm); }
-    h4 { font-size: 24px; font-weight: 600; margin: var(--space-lg) 0 var(--space-sm); }
+    h2 { font-size: 32px; font-weight: 600; margin: var(--space-2xl) 0 var(--space-sm-plus); }
+    h3 { font-size: 26px; font-weight: 600; margin: var(--space-xl) 0 var(--space-sm); }
+    h4 { font-size: 22px; font-weight: 600; margin: var(--space-lg) 0 var(--space-sm); }
 
-    p, li { font-size: 24px; }
+    p, li { font-size: 20px; }
     a { color: var(--color-primary-400); }
+    a:focus-visible { outline: 2px solid var(--color-accent-blue); outline-offset: 3px; border-radius: 3px; }
     strong { font-weight: 600; color: var(--color-grey-500); }
     ul, ol { padding-left: var(--space-xl); }
     li { margin: var(--space-xs) 0; }
@@ -327,11 +330,12 @@
       background: var(--color-structural-blue-1);
       border: 1px solid var(--color-primary-200);
       border-radius: var(--space-sm);
+      box-shadow: 0 8px 20px rgba(43, 61, 114, 0.06);
     }
     pre {
       padding: var(--space-md);
       overflow-x: auto;
-      font-size: 21px;
+      font-size: 16px;
       line-height: 1.5;
       white-space: pre-wrap;        /* long lines wrap instead of being cut off */
       word-break: break-word;
@@ -343,7 +347,7 @@
       width: 100%;
       border-collapse: collapse;
       margin: var(--space-md) 0 var(--space-lg);
-      font-size: 22px;
+      font-size: 18px;
     }
     th {
       background: var(--color-primary-500);
@@ -363,9 +367,11 @@
     ul.task-list input { margin-right: var(--space-sm); }
 
     blockquote {
-      border-left: 4px solid var(--color-secondary-500);
+      border-left: 4px solid var(--color-primary-300);
+      border-radius: 0 8px 8px 0;
       margin: var(--space-md) 0;
-      padding: var(--space-xs) var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--color-primary-100);
       color: var(--color-grey-400);
     }
     hr { border: 0; border-top: 1px solid var(--color-primary-200); margin: var(--space-2xl) 0; }
@@ -394,21 +400,45 @@
       table { font-size: 16.5px; }
       a { color: var(--color-primary-500); text-decoration: none; }
     }
+    @media screen and (max-width: 760px) {
+      html { font-size: 18px; }
+      body { padding: 20px 20px 36px; }
+      #title-block-header {
+        margin: -20px -20px 24px;
+        padding: 72px 20px 32px;
+      }
+      #title-block-header .title { font-size: clamp(2rem, 8vw, 2.5rem); }
+      nav#TOC {
+        columns: 1;
+        padding: 20px;
+        margin-bottom: 32px;
+      }
+      h1 { font-size: 32px; }
+      h2 { font-size: 26px; }
+      h3 { font-size: 23px; }
+      h4 { font-size: 20px; }
+      p, li { font-size: 18px; }
+      pre { font-size: 14px; }
+      table { font-size: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
   </style>
   <!-- Dark mode toggle. Included in <head> by pandoc via: -H dark-mode.html (after notes-style.html) -->
   <style>
     :root {
-      --color-accent-blue: #7795F8;
-      --color-grey-500: #292625;
-      --color-grey-400: #56504E;
-      --color-grey-200: #A8A19F;
-      --color-grey-100: #F5F5F4;
-      --color-primary-500: #2B3D72;
-      --color-primary-300: #7A8FCD;
-      --color-primary-200: #B5C1E3;
-      --color-structural-blue-1: #F5F7FF;
-      --dm-surface: rgba(255, 255, 255, 0.06);
-      --dm-surface-strong: rgba(255, 255, 255, 0.10);
+      --color-accent-blue: #91A4FF;
+      --color-grey-500: #0B1220;
+      --color-grey-400: #29364B;
+      --color-grey-200: #A6B2C7;
+      --color-grey-100: #E7EDF6;
+      --color-primary-500: #4257C5;
+      --color-primary-300: #7D91EE;
+      --color-primary-200: #C0CAFF;
+      --color-structural-blue-1: #EFF3FF;
+      --dm-surface: rgba(255, 255, 255, 0.07);
+      --dm-surface-strong: rgba(255, 255, 255, 0.11);
     }
 
     /* Toggle button */
@@ -420,6 +450,31 @@
       padding: 8px 18px; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     }
     .theme-toggle:hover { background: var(--color-primary-300); }
+    html[data-theme="light"] .theme-toggle {
+      color: var(--color-primary-500);
+      background: var(--color-structural-blue-1);
+    }
+    html[data-theme="light"] .theme-toggle:hover { background: var(--color-primary-200); }
+    .back-link, .back-to-top {
+      position: fixed; left: 16px; z-index: 1000;
+      font-family: 'DM Sans', sans-serif; font-size: 18px; font-weight: 500;
+      color: var(--color-structural-blue-1); background: var(--color-primary-500);
+      border: 1px solid var(--color-primary-300); border-radius: 24px;
+      padding: 8px 18px; text-decoration: none; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+    .back-link { top: 16px; }
+    .back-to-top { bottom: 16px; }
+    .back-link:hover, .back-to-top:hover { background: var(--color-primary-300); }
+    .back-link:focus-visible, .back-to-top:focus-visible { outline: 2px solid var(--color-accent-blue); outline-offset: 3px; }
+    html[data-theme="light"] .back-link, html[data-theme="light"] .back-to-top {
+      color: var(--color-primary-500);
+      background: var(--color-structural-blue-1);
+    }
+    html[data-theme="light"] .back-link:hover, html[data-theme="light"] .back-to-top:hover { background: var(--color-primary-200); }
+    html[data-theme="dark"] .back-link, html[data-theme="dark"] .back-to-top { color: var(--color-structural-blue-1); }
+    html[data-theme="dark"] .theme-toggle:hover,
+    html[data-theme="dark"] .back-link:hover,
+    html[data-theme="dark"] .back-to-top:hover { background: #354775; }
 
     /* Dark theme: screen only, printing always uses the light theme */
     @media screen {
@@ -430,12 +485,14 @@
       html[data-theme="dark"] h1, html[data-theme="dark"] h2,
       html[data-theme="dark"] h3, html[data-theme="dark"] h4 { color: var(--color-primary-200); }
       html[data-theme="dark"] h1 { border-bottom-color: var(--color-grey-400); }
+      html[data-theme="dark"] #title-block-header h1 { border-bottom-color: var(--color-primary-300); }
       html[data-theme="dark"] strong { color: var(--color-grey-100); }
       html[data-theme="dark"] a { color: var(--color-accent-blue); }
 
       html[data-theme="dark"] nav#TOC {
         background: var(--dm-surface);
         border-left-color: var(--color-primary-300);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
       }
       html[data-theme="dark"] nav#TOC a,
       html[data-theme="dark"] nav#TOC > ul > li > a { color: var(--color-primary-200); }
@@ -444,18 +501,54 @@
         background: var(--dm-surface-strong);
         color: var(--color-grey-100);
       }
-      /* Code blocks stay light so the syntax colours remain readable */
       html[data-theme="dark"] pre,
-      html[data-theme="dark"] div.sourceCode,
-      html[data-theme="dark"] pre code { color: var(--color-grey-500); }
+      html[data-theme="dark"] div.sourceCode {
+        background: #1E232B;
+        border-color: var(--color-grey-400);
+        color: var(--color-grey-100);
+      }
+      html[data-theme="dark"] pre code { background: transparent; color: var(--color-grey-100); }
+      html[data-theme="dark"] pre code span { color: #D1D5DB; }
+      html[data-theme="dark"] pre code span.al,
+      html[data-theme="dark"] pre code span.cn,
+      html[data-theme="dark"] pre code span.do,
+      html[data-theme="dark"] pre code span.er { color: #FCA5A5; }
+      html[data-theme="dark"] pre code span.an,
+      html[data-theme="dark"] pre code span.co,
+      html[data-theme="dark"] pre code span.cv,
+      html[data-theme="dark"] pre code span.in,
+      html[data-theme="dark"] pre code span.wa { color: #9CA3AF; }
+      html[data-theme="dark"] pre code span.bu,
+      html[data-theme="dark"] pre code span.cf,
+      html[data-theme="dark"] pre code span.im,
+      html[data-theme="dark"] pre code span.kw,
+      html[data-theme="dark"] pre code span.ot { color: #C4B5FD; }
+      html[data-theme="dark"] pre code span.ch,
+      html[data-theme="dark"] pre code span.sc,
+      html[data-theme="dark"] pre code span.ss,
+      html[data-theme="dark"] pre code span.st,
+      html[data-theme="dark"] pre code span.vs { color: #A5D6A7; }
+      html[data-theme="dark"] pre code span.at,
+      html[data-theme="dark"] pre code span.dt,
+      html[data-theme="dark"] pre code span.fu,
+      html[data-theme="dark"] pre code span.va { color: #93C5FD; }
+      html[data-theme="dark"] pre code span.bn,
+      html[data-theme="dark"] pre code span.dv,
+      html[data-theme="dark"] pre code span.fl { color: #FCD34D; }
+      html[data-theme="dark"] pre code span.op { color: #D1D5DB; }
+      html[data-theme="dark"] pre code span.pp { color: #FBBF24; }
 
       html[data-theme="dark"] th, html[data-theme="dark"] td { border-color: var(--color-grey-400); }
       html[data-theme="dark"] tbody tr:nth-child(even) td { background: var(--dm-surface); }
-      html[data-theme="dark"] blockquote { color: var(--color-grey-200); }
+      html[data-theme="dark"] blockquote {
+        color: var(--color-grey-200);
+        background: var(--dm-surface);
+        border-left-color: var(--color-primary-300);
+      }
       html[data-theme="dark"] hr { border-top-color: var(--color-grey-400); }
     }
 
-    @media print { .theme-toggle { display: none; } }
+    @media print { .theme-toggle, .back-link, .back-to-top { display: none; } }
   </style>
   <script>
     (function () {
@@ -488,6 +581,8 @@
   </script>
 </head>
 <body>
+<a class="back-link" href="index.html">← Back</a>
+<a class="back-to-top" href="#title-block-header" aria-label="Go to top">↑ Top</a>
 <header id="title-block-header">
 <h1 class="title">Lead/Principal Full-Stack Interview Prep: 65-Day
 Plan</h1>
