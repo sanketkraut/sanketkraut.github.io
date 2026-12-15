@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex,nofollow">
+	<meta name="theme-color" content="#0b1220">
+	<link rel="icon" type="image/png" href="assets/favicon.png">
+	<title>Study Resources | Sanket Kisan Raut</title>
+	<style>
+		:root { color-scheme: dark; --background:#0b1220; --surface:rgba(255,255,255,.07); --border:#29364b; --text:#e7edf6; --muted:#a6b2c7; --accent:#91a4ff; --button:#4257c5; --button-border:#7d91ee; --error:#ff9b9b; }
+		* { box-sizing:border-box; }
+		body { min-height:100vh; margin:0; display:grid; place-items:center; padding:24px; background:radial-gradient(ellipse at 15% 0%,rgba(66,87,197,.16),transparent 34rem),var(--background); color:var(--text); font:16px/1.65 "DM Sans",system-ui,sans-serif; }
+		main { width:min(100%,420px); }
+		.panel { padding:32px; border:1px solid var(--border); border-radius:16px; background:var(--surface); box-shadow:0 18px 48px rgba(0,0,0,.16); }
+		.lock-mark { width:40px; height:40px; display:grid; place-items:center; border-radius:12px; background:rgba(145,164,255,.12); color:var(--accent); }
+		.lock-mark svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+		h1 { margin:18px 0 6px; font-size:1.75rem; line-height:1.2; }
+		p { margin:0 0 22px; color:var(--muted); }
+		label { display:block; margin-bottom:8px; font-size:.9rem; font-weight:650; }
+		input { width:100%; min-height:48px; padding:10px 14px; border:1px solid var(--border); border-radius:9px; background:var(--background); color:var(--text); font:inherit; font-size:1.1rem; letter-spacing:.2em; }
+		input:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+		.actions { display:grid; gap:12px; margin-top:18px; }
+		button, .link { min-height:44px; display:inline-flex; align-items:center; justify-content:center; border-radius:9px; font-weight:650; text-decoration:none; }
+		button { border:1px solid var(--button-border); background:var(--button); color:#f6f8ff; cursor:pointer; }
+		button:disabled { cursor:wait; opacity:.7; }
+		.link { border:1px solid var(--border); color:var(--text); background:transparent; }
+		.error { min-height:24px; margin:10px 0 0; color:var(--error); font-size:.9rem; }
+		:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+		@media (max-width:480px) { body{padding:16px}.panel{padding:24px} }
+	</style>
+</head>
+<body>
+	<main>
+		<form class="panel" id="pin-form" novalidate>
+			<div class="lock-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></div>
+			<h1>Study resources</h1>
+			<p>Enter the PIN to continue.</p>
+			<label for="pin">PIN</label>
+			<input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]*" aria-describedby="pin-error" required>
+			<p class="error" id="pin-error" role="alert" aria-live="polite"></p>
+			<div class="actions">
+				<button id="continue-button" type="submit">Continue</button>
+				<a class="link" href="index.html">Return to portfolio</a>
+			</div>
+		</form>
+	</main>
+	<script src="assets/js/access-control.js"></script>
+	<script>
+		(function () {
+			if (window.StudyAccess && window.StudyAccess.hasAccess()) {
+				window.location.replace('study.html');
+				return;
+			}
+			var form = document.getElementById('pin-form');
+			var input = document.getElementById('pin');
+			var error = document.getElementById('pin-error');
+			var button = document.getElementById('continue-button');
+			form.addEventListener('submit', function (event) {
+				event.preventDefault();
+				var pin = input.value.trim();
+				error.textContent = '';
+				if (!/^[0-9]{4}$/.test(pin)) {
+					error.textContent = 'Please enter a valid 4-digit PIN.';
+					input.focus();
+					return;
+				}
+				button.disabled = true;
+				button.textContent = 'Checking...';
+				window.StudyAccess.verifyPin(pin).then(function (valid) {
+					if (!valid) {
+						error.textContent = 'That PIN is not correct. Please try again.';
+						input.select();
+						button.disabled = false;
+						button.textContent = 'Continue';
+						return;
+					}
+					if (!window.StudyAccess.grantAccess()) {
+						error.textContent = 'Session storage is unavailable in this browser.';
+						button.disabled = false;
+						button.textContent = 'Continue';
+						return;
+					}
+					window.location.replace('study.html');
+				}).catch(function () {
+					error.textContent = 'Verification is unavailable. Please try again.';
+					button.disabled = false;
+					button.textContent = 'Continue';
+				});
+			});
+		})();
+	</script>
+</body>
+</html>
