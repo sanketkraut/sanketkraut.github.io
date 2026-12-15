@@ -1,7 +1,10 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-IN" xml:lang="en-IN">
 <head>
   <meta charset="utf-8" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="description" content="AI-Driven MERN/MEAN 20-day interview preparation plan." />
+  <link rel="canonical" href="https://sanketkraut.github.io/AI-Driven-MERN-MEAN-Preparation-20-Day-Plan.html" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
@@ -459,7 +462,7 @@
       background: var(--color-structural-blue-1);
     }
     html[data-theme="light"] .theme-toggle:hover { background: var(--color-primary-200); }
-    .back-link, .back-to-top {
+    .back-link {
       position: fixed; left: 16px; z-index: 1000;
       display: inline-flex; align-items: center; gap: 6px;
       font-family: 'DM Sans', sans-serif; font-size: 18px; font-weight: 500;
@@ -468,18 +471,16 @@
       padding: 8px 18px; text-decoration: none; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     }
     .back-link { top: 16px; }
-    .back-to-top { bottom: 16px; }
-    .back-link:hover, .back-to-top:hover { background: var(--color-primary-300); }
-    .back-link:focus-visible, .back-to-top:focus-visible { outline: 2px solid var(--color-accent-blue); outline-offset: 3px; }
-    html[data-theme="light"] .back-link, html[data-theme="light"] .back-to-top {
+    .back-link:hover { background: var(--color-primary-300); }
+    .back-link:focus-visible { outline: 2px solid var(--color-accent-blue); outline-offset: 3px; }
+    html[data-theme="light"] .back-link {
       color: var(--color-primary-500);
       background: var(--color-structural-blue-1);
     }
-    html[data-theme="light"] .back-link:hover, html[data-theme="light"] .back-to-top:hover { background: var(--color-primary-200); }
-    html[data-theme="dark"] .back-link, html[data-theme="dark"] .back-to-top { color: var(--color-structural-blue-1); }
+    html[data-theme="light"] .back-link:hover { background: var(--color-primary-200); }
+    html[data-theme="dark"] .back-link { color: var(--color-structural-blue-1); }
     html[data-theme="dark"] .theme-toggle:hover,
-    html[data-theme="dark"] .back-link:hover,
-    html[data-theme="dark"] .back-to-top:hover { background: #354775; }
+    html[data-theme="dark"] .back-link:hover { background: #354775; }
 
     /* Dark theme: screen only, printing always uses the light theme */
     @media screen {
@@ -553,45 +554,14 @@
       html[data-theme="dark"] hr { border-top-color: var(--color-grey-400); }
     }
 
-    @media print { .theme-toggle, .back-link, .back-to-top { display: none; } }
+    @media print { .theme-toggle, .back-link { display: none; } }
   </style>
-  <script>
-    (function () {
-      var KEY = 'notes-theme';
-      var root = document.documentElement;
-      var saved = null;
-      try { saved = localStorage.getItem(KEY); } catch (e) {}
-      root.setAttribute('data-theme', saved || 'dark');
-
-      function label(btn) {
-        var isDark = root.getAttribute('data-theme') === 'dark';
-        var icon = isDark
-          ? '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><span>Light</span>'
-          : '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.985 12.486A9 9 0 1 1 11.514 3.015a7 7 0 0 0 9.471 9.471Z"></path></svg><span>Dark</span>';
-        btn.innerHTML = icon;
-        btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-      }
-
-      document.addEventListener('DOMContentLoaded', function () {
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'theme-toggle';
-        btn.setAttribute('aria-label', 'Toggle dark mode');
-        label(btn);
-        btn.addEventListener('click', function () {
-          var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-          root.setAttribute('data-theme', next);
-          try { localStorage.setItem(KEY, next); } catch (e) {}
-          label(btn);
-        });
-        document.body.appendChild(btn);
-      });
-    })();
-  </script>
+  <link rel="stylesheet" href="assets/css/guide.css" />
+  <script src="assets/js/guide.js" defer></script>
 </head>
 <body>
-<a class="back-link" href="index.html"><svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7 7-7-7 7-7"></path></svg><span>Back</span></a>
-<a class="back-to-top" href="#title-block-header" aria-label="Go to top"><svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5m-7 7 7-7 7 7"></path></svg><span>Top</span></a>
+<a class="back-link" href="study.html" aria-label="Back to study resources"><svg class="control-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m7 7-7-7 7-7"></path></svg><span>Back</span></a>
+<main>
 <header id="title-block-header">
 <h1 class="title">AI-Driven MERN/MEAN Preparation: 20-Day Plan</h1>
 </header>
@@ -23357,5 +23327,6 @@ agentic AI, plus a capstone that proves it. Keep this document as your
 reference during interviews: the “How I’d answer” sections and the
 rapid-fire table are built for quick review the evening before. Good
 luck.</p>
+</main>
 </body>
 </html>
